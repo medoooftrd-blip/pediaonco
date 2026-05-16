@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}PédiaOnco{% endblock %}</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --primary-dark: #1a3a5c;
+  --primary-blue: #2563eb;
+  --primary-purple: #7c3aed;
+  --primary-teal: #0d9488;
+  --primary-green: #059669;
+  --primary-amber: #d97706;
+  --primary-red: #dc2626;
+  --bg-body: #f1f5f9;
+  --bg-card: #ffffff;
+  --text-body: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #dee5ed;
+  --shadow: rgba(0,0,0,.06);
+}
+[data-theme="dark"] {
+  --primary-dark: #60a5fa;
+  --primary-blue: #3b82f6;
+  --primary-purple: #a78bfa;
+  --primary-teal: #2dd4bf;
+  --primary-green: #34d399;
+  --primary-amber: #fbbf24;
+  --primary-red: #f87171;
+  --bg-body: #0f172a;
+  --bg-card: #1e293b;
+  --text-body: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --shadow: rgba(0,0,0,.3);
+}
+body { background: var(--bg-body); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text-body); transition: background .2s, color .2s; }
+.card { background: var(--bg-card) !important; border-color: var(--border-color) !important; }
+.text-muted { color: var(--text-muted) !important; }
+.text-dark-primary { color: var(--primary-dark) !important; }
+.text-purple { color: var(--primary-purple) !important; }
+.text-teal { color: var(--primary-teal) !important; }
+.gradient-blue { background: linear-gradient(135deg, #1e3a5f, var(--primary-blue)); }
+.gradient-purple { background: linear-gradient(135deg, #1e3a5f, var(--primary-purple)); }
+.gradient-teal { background: linear-gradient(135deg, #1e3a5f, var(--primary-teal)); }
+.gradient-red { background: linear-gradient(135deg, #1e3a5f, var(--primary-red)); }
+.btn-pill { border-radius: 24px; }
+.accent-stripe { height: 6px; border-radius: 12px 12px 0 0; }
+.card-hover { transition: transform .15s, box-shadow .15s; }
+.card-hover:hover { transform: translateY(-2px); box-shadow: 0 4px 12px var(--shadow) !important; }
+.cursor-pointer { cursor: pointer; }
+.btn-outline-light { border-color: rgba(255,255,255,.3); color: #fff; }
+.btn-outline-light:hover { background: rgba(255,255,255,.1); color: #fff; }
+.progress { background: #e8ecf0; height: 8px; border-radius: 6px; }
+[data-theme="dark"] .progress { background: #334155; }
+.progress-bar { border-radius: 6px; transition: width .5s; }
+.form-control { border-color: var(--border-color); background: var(--bg-card); color: var(--text-body); }
+.form-control:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 2px rgba(37,99,235,.15); }
+/* WCAG focus outline */
+:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
+/* Skip link for accessibility */
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary-dark); color: #fff; padding: 8px 16px; z-index: 100; }
+.skip-link:focus { top: 0; }
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<a href="#main-content" class="skip-link">Aller au contenu principal</a>
+{% block content %}{% endblock %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function() {
+  const saved = localStorage.getItem('pediaonco_theme');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  window.toggleTheme = function() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('pediaonco_theme', next);
+  };
+})();
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

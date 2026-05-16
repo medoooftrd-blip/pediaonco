@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Espace enseignant — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-purple text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1"><i class="fas fa-chalkboard-teacher me-2"></i>Espace enseignant</span>
+  <a href="/teacher/logout" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-sign-out-alt me-1"></i>Déconnexion</a>
+</nav>
+<div class="d-flex gap-2 px-3 pt-3 pb-0 overflow-auto" style="max-width:800px;margin:0 auto">
+  <a href="?tab=students" class="btn btn-pill btn-sm" style="color:var(--primary-teal);border-color:var(--primary-teal);border:2px solid"><i class="fas fa-users me-1"></i>Étudiants</a>
+  <a href="/teacher/questions" class="btn btn-pill btn-sm" style="color:var(--primary-blue);border-color:var(--primary-blue);border:2px solid"><i class="fas fa-question-circle me-1"></i>Questions</a>
+  <a href="/teacher/attendance" class="btn btn-pill btn-sm" style="color:var(--primary-red);border-color:var(--primary-red);border:2px solid"><i class="fas fa-clipboard-list me-1"></i>Absences</a>
+  <a href="/teacher/analytics" class="btn btn-pill btn-sm" style="color:var(--primary-amber);border-color:var(--primary-amber);border:2px solid"><i class="fas fa-chart-line me-1"></i>Analytics</a>
+  <a href="/teacher/concept_maps" class="btn btn-pill btn-sm" style="color:var(--primary-teal);border-color:var(--primary-teal);border:2px solid"><i class="fas fa-map me-1"></i>Cartes</a>
+</div>
+<div class="container py-3" style="max-width:800px">
+  <div class="card shadow-sm p-4 mb-3">
+    <h5 class="fw-bold text-dark-primary"><i class="fas fa-user-plus me-2"></i>Créer un étudiant</h5>
+    <form method="post" action="/teacher/student/create">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-2"><input type="text" class="form-control rounded-4" name="name" placeholder="Nom d'utilisateur" required></div>
+      <div class="mb-2"><input type="password" class="form-control rounded-4" name="password" placeholder="Mot de passe" required></div>
+      <button type="submit" class="btn text-white btn-pill" style="background:var(--primary-teal)"><i class="fas fa-plus me-2"></i>Créer</button>
+    </form>
+  </div>
+  <div class="card shadow-sm p-4">
+    <h5 class="fw-bold text-dark-primary"><i class="fas fa-users me-2"></i>Étudiants inscrits ({{ students|length }})</h5>
+    {% for s in students %}
+    <div class="d-flex align-items-center gap-2 flex-wrap py-2 border-bottom">
+      <span class="fw-semibold small flex-grow-1"><i class="fas fa-user me-1"></i>{{ s.name }}</span>
+      <span class="small text-muted">{{ s.quiz_count }} quiz · {{ s.modules_attempted }} modules</span>
+      <form method="post" action="/teacher/student/reset/{{ s.id }}" class="d-inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="password" name="password" placeholder="Nv mdp" class="form-control form-control-sm d-inline" style="width:100px;display:inline;border-radius:10px;font-size:.75rem;padding:4px 8px">
+        <button type="submit" class="btn btn-sm btn-pill text-white" style="background:var(--primary-amber);font-size:.75rem">Réinit.</button>
+      </form>
+      <a href="/teacher/student/detail/{{ s.id }}" class="btn btn-sm btn-pill text-white" style="background:var(--primary-blue);font-size:.75rem"><i class="fas fa-info-circle me-1"></i>Détails</a>
+      <form method="post" action="/teacher/student/delete/{{ s.id }}" class="d-inline" onsubmit="return confirm('Supprimer {{ s.name }} ?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-sm btn-pill text-white" style="background:var(--primary-red);font-size:.75rem"><i class="fas fa-trash me-1"></i>Suppr.</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

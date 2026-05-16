@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Cours — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-teal text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/dashboard" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1"><i class="fas fa-book me-2"></i>Cours disponibles</span>
+</nav>
+<div class="container py-3" style="max-width:600px">
+  {% if not courses %}
+  <div class="text-center py-5 text-muted"><i class="fas fa-inbox fa-3x mb-3"></i><p>Aucun cours disponible pour le moment.</p></div>
+  {% else %}
+  {% for c in courses %}
+  <a href="/courses/open/{{ c.id }}" class="text-decoration-none">
+    <div class="card shadow-sm mb-2 p-3 card-hover d-flex flex-row align-items-center gap-3">
+      <i class="fas fa-file-alt fa-lg text-teal"></i>
+      <div>
+        <div class="fw-semibold small text-dark-primary">{{ c.title }}</div>
+        <small class="text-muted">Ajouté le {{ c.uploaded_at }}</small>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

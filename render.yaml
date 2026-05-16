@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: pediaonco
+    runtime: python
+    buildCommand: pip install -r requirements-web.txt
+    startCommand: gunicorn server:app --workers 2 --timeout 120
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pediaonco-db
+          property: connectionString
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+
+databases:
+  - name: pediaonco-db
+    databaseName: pediaonco
+    plan: free

@@ -1,0 +1,222 @@
+[
+  {
+    "question": "Quel est le rôle principal de la chimiothérapie curative ?",
+    "options": [
+      "Soulager les symptômes uniquement",
+      "Éliminer complètement le cancer",
+      "Réduire la taille des tumeurs avant chirurgie",
+      "Maintenir la rémission sur le long terme"
+    ],
+    "correct": 1,
+    "explanation": "La chimiothérapie curative vise à éliminer complètement le cancer. Exemple : Cisplatine pour les cancers des testicules, Daunorubicine pour les leucémies."
+  },
+  {
+    "question": "La chimiothérapie adjuvante a pour rôle de :",
+    "options": [
+      "Administrer des doses faibles sur longue période",
+      "Renforcer les effets du traitement initial",
+      "Détruire les cellules cancéreuses restantes après chirurgie",
+      "Être administrée simultanément à la radiothérapie"
+    ],
+    "correct": 2,
+    "explanation": "La chimiothérapie adjuvante détruit les cellules cancéreuses résiduelles après la chirurgie. Exemples : Docétaxel (cancer du sein), 5-FU (cancers colorectaux)."
+  },
+  {
+    "question": "Quel médicament est utilisé en chimiothérapie néoadjuvante pour le cancer du sein ?",
+    "options": [
+      "Gemcitabine",
+      "Paclitaxel",
+      "6-Mercaptopurine",
+      "Pomalidomide"
+    ],
+    "correct": 1,
+    "explanation": "Le Paclitaxel est utilisé en chimiothérapie néoadjuvante (avant chirurgie) pour réduire la taille des tumeurs dans les cancers du sein et de l'ovaire."
+  },
+  {
+    "question": "La chimiothérapie de consolidation sert à :",
+    "options": [
+      "Guérir définitivement le cancer",
+      "Renforcer les effets du traitement initial pour maintenir la rémission",
+      "Soulager les symptômes et prolonger la vie",
+      "Réduire la tumeur avant la chirurgie"
+    ],
+    "correct": 1,
+    "explanation": "La chimiothérapie de consolidation renforce les effets du traitement initial pour maintenir la rémission. Médicaments : Cytarabine, Methotrexate."
+  },
+  {
+    "question": "Quelle voie d'administration permet d'injecter la chimiothérapie directement dans le liquide céphalorachidien ?",
+    "options": [
+      "Intra-artérielle",
+      "Intrapéritonéale",
+      "Intrathécale",
+      "Intrapleurale"
+    ],
+    "correct": 2,
+    "explanation": "La voie intrathécale permet d'administrer la chimiothérapie directement dans l'espace sous-arachnoïdien (liquide céphalorachidien), notamment pour le traitement des leucémies."
+  },
+  {
+    "question": "Quelle est la conséquence principale de la neutropénie chez un patient sous chimiothérapie ?",
+    "options": [
+      "Risque de saignement accru",
+      "Risque accru d'infections",
+      "Fatigue et pâleur",
+      "Perte de cheveux"
+    ],
+    "correct": 1,
+    "explanation": "La neutropénie (baisse des globules blancs) augmente le risque d'infections. Prévention : hygiène rigoureuse, port de masque, éviter le contact avec des personnes malades."
+  },
+  {
+    "question": "En cas d'anémie sévère sous chimiothérapie, quelle mesure thérapeutique est indiquée ?",
+    "options": [
+      "Transfusion plaquettaire",
+      "Antiémétiques prophylactiques",
+      "Transfusion sanguine",
+      "Laxatifs doux"
+    ],
+    "correct": 2,
+    "explanation": "En cas d'anémie sévère (baisse des globules rouges), une transfusion sanguine est indiquée. L'anémie se manifeste par fatigue, pâleur et essoufflement."
+  },
+  {
+    "question": "Quelle est la dose maximale d'ondansétron par administration pour prévenir les nausées ?",
+    "options": [
+      "4 mg",
+      "8 mg",
+      "12 mg",
+      "16 mg"
+    ],
+    "correct": 1,
+    "explanation": "La dose maximale d'ondansétron est de 8 mg par dose. C'est un antiémétique utilisé en prophylaxie pour prévenir les nausées et vomissements sous chimiothérapie."
+  },
+  {
+    "question": "Quelle complication de la chimiothérapie nécessite une transfusion plaquettaire en cas de baisse critique ?",
+    "options": [
+      "Neutropénie",
+      "Anémie",
+      "Thrombopénie",
+      "Stomatite"
+    ],
+    "correct": 2,
+    "explanation": "La thrombopénie (baisse des plaquettes) entraîne un risque de saignement (ecchymoses, épistaxis). En cas de baisse critique, une transfusion plaquettaire est nécessaire."
+  },
+  {
+    "question": "Quel équipement de protection le soignant doit-il changer au maximum toutes les 30 minutes lors de la manipulation de cytotoxiques ?",
+    "options": [
+      "La blouse imperméable",
+      "Le masque FFP3",
+      "Les gants en nitrile",
+      "Les lunettes de protection"
+    ],
+    "correct": 2,
+    "explanation": "Les gants en nitrile doivent être changés toutes les 30 minutes maximum (ou immédiatement en cas de déchirure) pour prévenir les effets cutanés chez le soignant."
+  },
+  {
+    "question": "Quelle mesure préventive est recommandée pour les soignantes enceintes lors de la manipulation des cytotoxiques ?",
+    "options": [
+      "Porter deux paires de gants",
+      "Éviter totalement la manipulation des cytotoxiques",
+      "Utiliser uniquement la voie orale",
+      "Travailler sous hotte à flux laminaire uniquement"
+    ],
+    "correct": 1,
+    "explanation": "Les femmes enceintes ou en projet de grossesse doivent éviter totalement la manipulation des agents cytotoxiques en raison des risques reproductifs (tératogénicité)."
+  },
+  {
+    "question": "Avant toute administration de chimiothérapie, que doit-on vérifier en priorité concernant le patient ?",
+    "options": [
+      "La température de la salle",
+      "L'identité, le poids et les résultats biologiques",
+      "Le nom du pharmacien uniquement",
+      "La disponibilité du plateau repas"
+    ],
+    "correct": 1,
+    "explanation": "Avant toute administration, il faut vérifier : l'identité du patient, son poids, sa taille, et ses résultats biologiques (fonctions hépatique, rénale, hématologique) ainsi que la perméabilité du cathéter."
+  },
+  {
+    "question": "Que faire en cas d'accident d'exposition à la chimiothérapie par contact cutané ?",
+    "options": [
+      "Appliquer une crème antiseptique immédiatement",
+      "Rincer à l'eau et au savon pendant au moins 15 minutes",
+      "Consulter dans les 24h sans urgence",
+      "Mettre un pansement occlusif"
+    ],
+    "correct": 1,
+    "explanation": "En cas de contact cutané avec la chimiothérapie, il faut rincer immédiatement la peau exposée à l'eau et au savon pendant au moins 15 minutes, puis consulter un médecin."
+  },
+  {
+    "question": "Quel type de chimiothérapie est administré pour réduire la tumeur avant une intervention chirurgicale ?",
+    "options": [
+      "Chimiothérapie palliative",
+      "Chimiothérapie néoadjuvante",
+      "Chimiothérapie de maintenance",
+      "Chimiothérapie adjuvante"
+    ],
+    "correct": 1,
+    "explanation": "La chimiothérapie néoadjuvante est administrée avant la chirurgie pour réduire la taille de la tumeur, facilitant ainsi l'intervention et améliorant le pronostic."
+  },
+  {
+    "question": "Parmi ces médicaments, lequel est un agent alkylant utilisé en chimiothérapie ?",
+    "options": [
+      "Méthotrexate",
+      "Cyclophosphamide",
+      "Paclitaxel",
+      "Daunorubicine"
+    ],
+    "correct": 1,
+    "explanation": "Le Cyclophosphamide est un agent alkylant qui agit en se liant à l'ADN des cellules cancéreuses, empêchant leur réplication. Il est utilisé dans de nombreux protocoles."
+  },
+  {
+    "question": "Quel est le principal risque de l'extravasation d'un agent cytotoxique ?",
+    "options": [
+      "Infection locale",
+      "Nécrose tissulaire",
+      "Réaction allergique",
+      "Thrombose veineuse"
+    ],
+    "correct": 1,
+    "explanation": "L'extravasation (fuite du produit hors de la veine) peut provoquer une nécrose tissulaire sévère. Une surveillance attentive du site de perfusion est essentielle."
+  },
+  {
+    "question": "Quel antiémétique est couramment utilisé en prévention des nausées chimio-induites ?",
+    "options": [
+      "Paracétamol",
+      "Ondansétron",
+      "Ibuprofène",
+      "Amoxicilline"
+    ],
+    "correct": 1,
+    "explanation": "L'ondansétron est un antiémétique de la famille des antagonistes 5-HT3, couramment utilisé en prophylaxie des nausées et vomissements induits par la chimiothérapie."
+  },
+  {
+    "question": "La chimiothérapie palliative a pour objectif principal de :",
+    "options": [
+      "Guérir définitivement le cancer",
+      "Soulager les symptômes et améliorer la qualité de vie",
+      "Préparer le patient à la chirurgie",
+      "Détruire les cellules résiduelles post-opératoires"
+    ],
+    "correct": 1,
+    "explanation": "La chimiothérapie palliative vise à soulager les symptômes, ralentir la progression du cancer et améliorer la qualité de vie, sans objectif curatif."
+  },
+  {
+    "question": "Quel est le rôle de la chimiothérapie de maintenance ?",
+    "options": [
+      "Détruire la tumeur avant chirurgie",
+      "Administrer des doses faibles sur longue période pour prévenir les rechutes",
+      "Soulager les symptômes en phase terminale",
+      "Renforcer l'effet de la radiothérapie"
+    ],
+    "correct": 1,
+    "explanation": "La chimiothérapie de maintenance utilise des doses faibles sur une longue période pour prévenir les rechutes, notamment dans les leucémies et les lymphomes."
+  },
+  {
+    "question": "Quelle classe de médicaments agit en inhibant la mitose cellulaire ?",
+    "options": [
+      "Antimétabolites",
+      "Alcaloïdes de la pervenche (vinca-alcaloïdes)",
+      "Antibiotiques antitumoraux",
+      "Hormonothérapies"
+    ],
+    "correct": 1,
+    "explanation": "Les alcaloïdes de la pervenche (vincristine, vinblastine) agissent en inhibant la mitose, bloquant la division cellulaire. Ils sont utilisés dans les leucémies et lymphomes."
+  }
+]

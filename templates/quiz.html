@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Quiz — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-blue text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/dashboard" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-times me-1"></i>Quitter</a>
+  <span class="fw-bold flex-grow-1"><i class="fas fa-edit me-2"></i>Quiz — {{ module_name }}</span>
+</nav>
+<div class="container py-3" style="max-width:600px" id="app">
+  {% if not question %}
+  <div class="text-center py-5 text-muted">Aucune question disponible.</div>
+  {% else %}
+  <div class="card shadow-sm p-3 mb-3 d-flex flex-row align-items-center gap-3">
+    <span class="fw-bold small text-dark-primary">Q {{ idx+1 }}/{{ total }}</span>
+    <div class="progress flex-grow-1" style="height:10px;border-radius:6px">
+      <div class="progress-bar" role="progressbar" style="width:{{ ((idx+1)/total*100)|int }}%;background:var(--primary-blue);border-radius:6px" aria-valuenow="{{ ((idx+1)/total*100)|int }}" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+  </div>
+  <div class="card shadow-sm p-4">
+    <p class="fw-bold mb-3 lh-base">{{ question.question }}</p>
+    {% for j in range(4) %}
+    <button class="btn btn-outline-secondary text-start w-100 mb-2 rounded-4 py-3 opt-btn" id="opt{{ j }}" onclick="select({{ j }})">
+      {{ ['A','B','C','D'][j] }}. {{ question.options[j] }}
+    </button>
+    {% endfor %}
+    <button class="btn btn-pill text-white w-100 py-3 mt-2" id="nextBtn" disabled onclick="nextQ()" style="background:var(--primary-blue)">Question suivante <i class="fas fa-arrow-right ms-1"></i></button>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+let answered = false;
+let total = {{ total }};
+let idx = {{ idx }};
+function select(j) {
+    if (answered) return;
+    answered = true;
+    for (let k = 0; k < 4; k++) document.getElementById("opt" + k).disabled = true;
+    document.getElementById("opt" + j).classList.add("btn-primary", "text-white");
+    fetch("/quiz/answer", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({idx: idx, chosen: j})
+    }).then(r => r.json()).then(data => {
+        if (data.is_correct) {
+            document.getElementById("opt" + j).classList.remove("btn-primary");
+            document.getElementById("opt" + j).classList.add("btn-success");
+        } else {
+            document.getElementById("opt" + j).classList.remove("btn-primary");
+            document.getElementById("opt" + j).classList.add("btn-danger");
+            document.getElementById("opt" + data.correct).classList.add("btn-success");
+        }
+        document.getElementById("opt" + data.correct).classList.add("btn-success");
+        let btn = document.getElementById("nextBtn");
+        if (data.last) {
+            btn.textContent = "Voir les résultats";
+            btn.onclick = () => window.location.href = "/quiz/results";
+        }
+        btn.disabled = false;
+    });
+}
+function nextQ() { window.location.href = "/quiz/{{ module_name }}"; }
+</script>
+{% endblock %}

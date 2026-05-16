@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Gestion des utilisateurs — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-purple text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/teacher/panel" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1"><i class="fas fa-users-cog me-2"></i>Gestion des utilisateurs</span>
+  <a href="/teacher/logout" class="btn btn-outline-light btn-sm btn-pill">Déconnexion</a>
+</nav>
+<div class="container py-3" style="max-width:800px">
+  <div class="card shadow-sm p-4 mb-3">
+    <h5 class="fw-bold text-dark-primary"><i class="fas fa-user-plus me-2"></i>Créer un nouvel utilisateur</h5>
+    <form method="post" action="/teacher/users/create">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="row g-2 mb-2">
+        <div class="col-md-4">
+          <input type="text" class="form-control rounded-4" name="username" placeholder="Nom d'utilisateur" required>
+        </div>
+        <div class="col-md-4">
+          <input type="password" class="form-control rounded-4" name="password" placeholder="Mot de passe" required>
+        </div>
+        <div class="col-md-4">
+          <select class="form-select rounded-4" name="role">
+            <option value="student">Étudiant</option>
+            <option value="teacher">Enseignant</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn text-white btn-pill" style="background:var(--primary-teal)"><i class="fas fa-plus me-2"></i>Créer</button>
+    </form>
+  </div>
+
+  <div class="card shadow-sm p-4">
+    <h5 class="fw-bold text-dark-primary"><i class="fas fa-users me-2"></i>Utilisateurs ({{ users|length }})</h5>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle small">
+        <thead class="table-light">
+          <tr>
+            <th>Nom</th>
+            <th>Rôle</th>
+            <th>Quiz</th>
+            <th>Dernière activité</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td class="fw-semibold"><i class="fas fa-user me-1"></i>{{ u.name }}</td>
+            <td>
+              {% if u.role == 'teacher' %}
+              <span class="badge" style="background:var(--primary-purple)">Enseignant</span>
+              {% else %}
+              <span class="badge" style="background:var(--primary-blue)">Étudiant</span>
+              {% endif %}
+            </td>
+            <td>{{ u.quiz_count or 0 }}</td>
+            <td class="text-muted">{{ u.last_active[:16] if u.last_active else '—' }}</td>
+            <td>
+              <div class="d-flex gap-1">
+                <a href="/teacher/student/detail/{{ u.id }}" class="btn btn-sm text-white" style="background:var(--primary-blue);border-radius:10px;font-size:.75rem;padding:4px 10px"><i class="fas fa-eye"></i></a>
+                <form method="post" action="/teacher/users/reset/{{ u.id }}" class="d-inline" onsubmit="return confirm('Réinitialiser le mot de passe de {{ u.name }} ?')">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="password" name="password" placeholder="Nv mdp" class="form-control form-control-sm d-inline" style="width:80px;border-radius:10px;font-size:.7rem;padding:4px 6px">
+                  <button type="submit" class="btn btn-sm text-white" style="background:var(--primary-amber);border-radius:10px;font-size:.75rem;padding:4px 8px"><i class="fas fa-key"></i></button>
+                </form>
+                <form method="post" action="/teacher/users/delete/{{ u.id }}" class="d-inline" onsubmit="return confirm('Supprimer {{ u.name }} ?')">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sm text-white" style="background:var(--primary-red);border-radius:10px;font-size:.75rem;padding:4px 10px"><i class="fas fa-trash"></i></button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-3">Aucun utilisateur.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

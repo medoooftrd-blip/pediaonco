@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Analytiques — Enseignant — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-purple text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/teacher/panel" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1"><i class="fas fa-chart-line me-2"></i>Analytiques</span>
+  <a href="/teacher/logout" class="btn btn-outline-light btn-sm btn-pill">Déconnexion</a>
+</nav>
+<div class="container py-3" style="max-width:900px">
+  <div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+      <div class="card shadow-sm text-center p-3">
+        <div class="fs-2 fw-bold" style="color:var(--primary-blue)">{{ stats.total_students or 0 }}</div>
+        <small class="text-muted">Étudiants</small>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="card shadow-sm text-center p-3">
+        <div class="fs-2 fw-bold" style="color:var(--primary-green)">{{ stats.total_quizzes or 0 }}</div>
+        <small class="text-muted">Quiz complétés</small>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="card shadow-sm text-center p-3">
+        <div class="fs-2 fw-bold" style="color:var(--primary-amber)">{{ stats.avg_score or 0 }}%</div>
+        <small class="text-muted">Score moyen</small>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="card shadow-sm text-center p-3">
+        <div class="fs-2 fw-bold" style="color:var(--primary-purple)">{{ stats.total_sessions or 0 }}</div>
+        <small class="text-muted">Sessions</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm p-4 mb-3">
+    <h5 class="fw-bold text-dark-primary"><i class="fas fa-table me-2"></i>Progression par module</h5>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle small">
+        <thead class="table-light">
+          <tr>
+            <th>Module</th>
+            <th>Étudiants actifs</th>
+            <th>Quiz tentés</th>
+            <th>Score moyen</th>
+            <th>Complétion</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in module_stats %}
+          <tr>
+            <td class="fw-semibold">{{ row.module_name }}</td>
+            <td>{{ row.active_students }}</td>
+            <td>{{ row.quiz_attempts }}</td>
+            <td>
+              {% set sc = row.avg_score or 0 %}
+              <span style="color:{{ '#059669' if sc >= 75 else '#d97706' if sc >= 50 else '#dc2626' }}">{{ sc }}%</span>
+            </td>
+            <td>
+              <div class="progress" style="height:6px;border-radius:4px">
+                <div class="progress-bar" role="progressbar" style="width:{{ sc }}%;background:{{ '#059669' if sc >= 75 else '#d97706' if sc >= 50 else '#dc2626' }};border-radius:4px" aria-valuenow="{{ sc }}" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-3">Aucune donnée disponible.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card shadow-sm p-4 mb-3">
+    <h5 class="fw-bold text-dark-primary"><i class="fas fa-ranking-star me-2"></i>Classement des étudiants</h5>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle small">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Étudiant</th>
+            <th>Quiz réalisés</th>
+            <th>Score moyen</th>
+            <th>Dernière activité</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in student_ranking %}
+          <tr>
+            <td class="fw-bold">{{ loop.index }}</td>
+            <td><i class="fas fa-user me-1"></i>{{ s.name }}</td>
+            <td>{{ s.quiz_count }}</td>
+            <td>
+              {% set sc = s.avg_score or 0 %}
+              <span style="color:{{ '#059669' if sc >= 75 else '#d97706' if sc >= 50 else '#dc2626' }}">{{ sc }}%</span>
+            </td>
+            <td class="text-muted">{{ s.last_active[:16] if s.last_active else '—' }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-3">Aucun étudiant.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

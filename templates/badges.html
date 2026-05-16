@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Badges — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-blue text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/dashboard" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1"><i class="fas fa-award me-2"></i>Mes badges et récompenses</span>
+</nav>
+<div class="container py-3" style="max-width:700px">
+  <div class="row g-3">
+    {% if badges %}
+    {% for b in badges %}
+    <div class="col-6 col-md-4">
+      <div class="card shadow-sm text-center p-3 h-100 {% if not b.earned %}opacity-50{% endif %}">
+        <div class="fs-1 mb-2">{{ b.icon or '🏅' }}</div>
+        <h6 class="fw-bold small text-dark-primary">{{ b.name }}</h6>
+        <small class="text-muted">{{ b.description }}</small>
+        {% if b.earned %}
+        <span class="badge mt-2" style="background:var(--primary-green)"><i class="fas fa-check me-1"></i>Obtenu</span>
+        {% else %}
+        <span class="badge mt-2" style="background:var(--primary-red)">À débloquer</span>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="col-12">
+      <div class="text-center py-5 text-muted">
+        <i class="fas fa-award fa-3x mb-3"></i>
+        <p>Galeries de badges à venir. Continuez à étudier pour débloquer des récompenses !</p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <h6 class="fw-bold text-dark-primary mt-4 mb-2"><i class="fas fa-chart-simple me-2"></i>Statistiques</h6>
+  <div class="row g-2">
+    <div class="col-4">
+      <div class="card shadow-sm text-center p-3">
+        <div class="fs-3 fw-bold" style="color:var(--primary-blue)">{{ stats.quiz_done or 0 }}</div>
+        <small class="text-muted">Quiz complétés</small>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="card shadow-sm text-center p-3">
+        <div class="fs-3 fw-bold" style="color:var(--primary-teal)">{{ stats.total_score or 0 }}%</div>
+        <small class="text-muted">Score moyen</small>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="card shadow-sm text-center p-3">
+        <div class="fs-3 fw-bold" style="color:var(--primary-purple)">{{ stats.modules_done or 0 }}</div>
+        <small class="text-muted">Modules</small>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

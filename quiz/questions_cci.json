@@ -1,0 +1,222 @@
+[
+  {
+    "question": "Combien de temps avant le soin doit-on appliquer la crème anesthésiante avant la pose de l'aiguille de Huber ?",
+    "options": [
+      "30 minutes",
+      "1 heure minimum",
+      "2 heures",
+      "15 minutes"
+    ],
+    "correct": 1,
+    "explanation": "La crème anesthésiante (type EMLA) doit être appliquée au minimum 1 heure avant le soin pour assurer une analgésie efficace lors de la pose de l'aiguille de Huber dans la chambre implantable."
+  },
+  {
+    "question": "Quelle est la fréquence de changement de l'aiguille de Huber dans une chambre implantable ?",
+    "options": [
+      "Tous les 3 jours",
+      "Toutes les 48 heures",
+      "Tous les 7 jours",
+      "Tous les 15 jours"
+    ],
+    "correct": 2,
+    "explanation": "L'aiguille de Huber doit être changée tous les 7 jours dans la chambre à cathéter implantable. Le rinçage systématique se fait avec 20 ml de sérum physiologique."
+  },
+  {
+    "question": "Quel volume de sérum physiologique faut-il utiliser pour rincer la CCI après une transfusion sanguine ?",
+    "options": [
+      "10 ml",
+      "20 ml",
+      "40 ml",
+      "5 ml"
+    ],
+    "correct": 2,
+    "explanation": "Après une transfusion sanguine, la chambre implantable doit être rincée avec 40 ml de sérum physiologique. En routine, le rinçage se fait avec 20 ml de NaCl 0,9%."
+  },
+  {
+    "question": "Comment doit-on réaliser l'antisepsie du site lors de la pose de l'aiguille de Huber ?",
+    "options": [
+      "Du centre vers la périphérie en mouvements linéaires",
+      "En escargot du centre vers la périphérie",
+      "De la périphérie vers le centre",
+      "Sans technique particulière"
+    ],
+    "correct": 1,
+    "explanation": "L'antisepsie doit se réaliser du centre de la chambre vers la périphérie en escargot (mouvement spiralé centrifuge), selon le protocole d'établissement, pour éviter de ramener les germes vers le point de ponction."
+  },
+  {
+    "question": "Quel type d'aiguille est obligatoire pour ponctionner une chambre implantable ?",
+    "options": [
+      "Aiguille IM standard",
+      "Aiguille de Huber à biseau droit",
+      "Aiguille sous-cutanée",
+      "Cathéter court sur mandrin"
+    ],
+    "correct": 1,
+    "explanation": "L'aiguille de Huber à biseau droit est obligatoire. Son biseau spécial ne coupe pas le septum silicone de la chambre, préservant son étanchéité et évitant les fuites."
+  },
+  {
+    "question": "Quel geste est essentiel avant de retirer l'aiguille de Huber d'une CCI ?",
+    "options": [
+      "Aspirer pour vérifier le reflux",
+      "Rincer au NaCl 0,9% en pression positive",
+      "Clamper la tubulure",
+      "Changer le pansement"
+    ],
+    "correct": 1,
+    "explanation": "Avant le retrait, il est essentiel de rincer au NaCl 0,9% en pression positive (pousser le sérum tout en retirant l'aiguille) pour éviter le reflux sanguin et l'obstruction."
+  },
+  {
+    "question": "Quelle est une contre-indication à la pose d'une CCI ?",
+    "options": [
+      "Traitement chimiothérapique au long cours",
+      "Infection active non contrôlée",
+      "Mauvaise voie veineuse périphérique",
+      "Patients nécessitant des perfusions fréquentes"
+    ],
+    "correct": 1,
+    "explanation": "Une infection active non contrôlée est une contre-indication à la pose d'une CCI. Autres contre-indications : coagulopathie sévère, allergie au matériel."
+  },
+  {
+    "question": "Quel matériel est nécessaire pour la pose d'une aiguille de Huber ?",
+    "options": [
+      "Aiguille IM, compresses, sparadrap",
+      "Aiguille de Huber, NaCl 0,9%, pansement transparent, compresses stériles, antiseptique",
+      "Cathéter court, sérum glucosé, bande",
+      "Aiguille SC, alcool, coton"
+    ],
+    "correct": 1,
+    "explanation": "Le matériel comprend : aiguille de Huber, NaCl 0,9%, pansement transparent, compresses stériles, antiseptique Cutasept F, gants stériles, seringue de 10-20 ml."
+  },
+  {
+    "question": "Où est implantée la chambre à cathéter implantable ?",
+    "options": [
+      "Dans le bras gauche",
+      "Sous la peau, généralement en région pectorale",
+      "Dans la cuisse",
+      "Dans le cou"
+    ],
+    "correct": 1,
+    "explanation": "La CCI est implantée sous la peau, généralement en région pectorale (sous-clavière). L'extrémité du cathéter se trouve dans la veine cave supérieure près de l'oreillette droite."
+  },
+  {
+    "question": "Quel volume minimal de rinçage est recommandé pour une CCI non utilisée (en déconnexion) ?",
+    "options": [
+      "5 ml",
+      "10 ml",
+      "20 ml",
+      "50 ml"
+    ],
+    "correct": 2,
+    "explanation": "Le rinçage systématique d'une chambre implantable se fait avec 20 ml de sérum physiologique (NaCl 0,9%) pour assurer la perméabilité et prévenir l'obstruction."
+  },
+  {
+    "question": "Quelle sensation le soignant ressent-il lors de la traversée du septum de la CCI avec l'aiguille de Huber ?",
+    "options": [
+      "Une résistance forte",
+      "Un léger ressaut (clic)",
+      "Aucune sensation particulière",
+      "Un bruit de craquement"
+    ],
+    "correct": 1,
+    "explanation": "Un léger ressaut (clic) est ressenti lors de la traversée du septum silicone. Il confirme le bon positionnement de l'aiguille dans la chambre."
+  },
+  {
+    "question": "Pourquoi la CCI réduit-elle le risque infectieux par rapport au CVC ?",
+    "options": [
+      "Elle est plus petite",
+      "Elle est entièrement sous-cutanée, sans sortie cutanée",
+      "Elle est en titane",
+      "Elle est changée plus souvent"
+    ],
+    "correct": 1,
+    "explanation": "La CCI étant entièrement implantée sous la peau (aucune sortie cutanée), la barrière cutanée reste intacte entre les utilisations, réduisant considérablement le risque infectieux."
+  },
+  {
+    "question": "Quel antiseptique est couramment utilisé pour l'antisepsie avant ponction d'une CCI ?",
+    "options": [
+      "Eau oxygénée",
+      "Cutasept F ou Chlorhexidine alcoolique",
+      "Alcool à 70° seul",
+      "Savon doux"
+    ],
+    "correct": 1,
+    "explanation": "Le Cutasept F (chlorhexidine alcoolique) ou la Bétadine alcoolique sont les antiseptiques recommandés pour l'antisepsie cutanée avant ponction d'une chambre implantable."
+  },
+  {
+    "question": "Quelle est la complication la plus fréquente à long terme d'une CCI ?",
+    "options": [
+      "Infection",
+      "Thrombose veineuse",
+      "Migration du cathéter",
+      "Allergie au titane"
+    ],
+    "correct": 1,
+    "explanation": "L'infection est la complication la plus fréquente à long terme. Elle peut survenir lors des ponctions répétées. Une asepsie rigoureuse à chaque utilisation est essentielle."
+  },
+  {
+    "question": "En cas de non-utilisation prolongée d'une CCI, à quelle fréquence doit-elle être rincée ?",
+    "options": [
+      "Tous les jours",
+      "Toutes les semaines",
+      "Tous les 1 à 3 mois",
+      "Une fois par an"
+    ],
+    "correct": 2,
+    "explanation": "En l'absence d'utilisation, la CCI doit être rincée tous les 1 à 3 mois avec 20 ml de NaCl 0,9% pour prévenir l'obstruction et maintenir la perméabilité."
+  },
+  {
+    "question": "Quel est le matériau du septum d'une chambre implantable ?",
+    "options": [
+      "Titane",
+      "Silicone auto-obturant",
+      "Acier inoxydable",
+      "Polyuréthane"
+    ],
+    "correct": 1,
+    "explanation": "Le septum est en silicone auto-obturant. Cette propriété lui permet de se refermer hermétiquement après le retrait de l'aiguille, empêchant les fuites et les infections."
+  },
+  {
+    "question": "Quel geste est formellement contre-indiqué lors de la manipulation d'une CCI ?",
+    "options": [
+      "Utiliser une aiguille de Huber",
+      "Rincer au NaCl 0,9%",
+      "Utiliser une aiguille IM ou SC",
+      "Changer le pansement tous les 7 jours"
+    ],
+    "correct": 2,
+    "explanation": "L'utilisation d'une aiguille IM ou SC est formellement contre-indiquée car elle coupe le septum silicone, détruisant définitivement l'étanchéité de la chambre."
+  },
+  {
+    "question": "Comment confirme-t-on le bon positionnement de l'aiguille de Huber dans la chambre ?",
+    "options": [
+      "Par radiographie",
+      "Par aspiration douce (reflux sanguin) et rinçage sans résistance",
+      "Par échographie",
+      "Par inspection visuelle seule"
+    ],
+    "correct": 1,
+    "explanation": "Le bon positionnement est confirmé par : aspiration douce qui doit ramener du sang (reflux), puis rinçage facile sans résistance, sans gonflement ni douleur."
+  },
+  {
+    "question": "Quel est le volume de la chambre d'une CCI standard ?",
+    "options": [
+      "0,2 à 0,5 ml",
+      "0,8 à 1,5 ml",
+      "2 à 3 ml",
+      "5 ml"
+    ],
+    "correct": 1,
+    "explanation": "Le volume interne d'une chambre implantable standard est d'environ 0,8 à 1,5 ml. C'est pourquoi il est important de rincer avec un volume suffisant (20 ml) pour nettoyer tout le système."
+  },
+  {
+    "question": "Quelle est la première étape en cas de suspicion d'infection de CCI ?",
+    "options": [
+      "Retirer immédiatement la chambre",
+      "Faire des hémocultures et débuter une antibiothérapie probabiliste",
+      "Rincer abondamment",
+      "Changer l'aiguille de Huber"
+    ],
+    "correct": 1,
+    "explanation": "En cas de suspicion d'infection, des hémocultures sont réalisées et une antibiothérapie probabiliste est débutée. Le retrait de la chambre n'est envisagé qu'en cas d'échec du traitement."
+  }
+]

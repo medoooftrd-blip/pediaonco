@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}{{ module_name }} — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-blue text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/dashboard" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1 text-truncate">{{ emoji }} {{ title }}</span>
+  <a href="/logout" class="btn btn-outline-light btn-sm btn-pill">Quitter</a>
+</nav>
+<div class="container py-3" style="max-width:700px">
+  <div class="d-flex gap-2 mb-3">
+    <button id="btnCourse" class="btn btn-pill text-white flex-fill active" style="background:var(--primary-dark)" onclick="showView('course')"><i class="fas fa-book me-1"></i>Cours</button>
+    <button id="btnMap" class="btn btn-pill flex-fill" style="background:transparent;color:var(--primary-dark);border:2px solid var(--primary-dark)" onclick="showView('map')"><i class="fas fa-map me-1"></i>Carte conceptuelle</button>
+  </div>
+
+  <div id="viewCourse">
+    {% for sec in sections %}
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <div style="width:4px;height:20px;background:var(--primary-blue);border-radius:3px"></div>
+          <h6 class="fw-bold text-dark-primary mb-0">{{ sec.title }}</h6>
+        </div>
+        {% for typ, text in sec.content %}
+        {% if typ == "p" %}<p class="small lh-lg mb-2">{{ text }}</p>{% endif %}
+        {% if typ == "li" %}<li class="small text-muted mb-1 ms-3">{{ text }}</li>{% endif %}
+        {% if typ == "h4" %}<h6 class="fw-bold text-dark-primary mt-3 mb-2">{{ text }}</h6>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div id="viewMap" class="d-none"></div>
+
+  <div class="row g-2 mt-2 mb-4">
+    <div class="col"><a href="/quiz/{{ module_name }}" class="btn text-white btn-pill w-100 py-2" style="background:var(--primary-green)"><i class="fas fa-check-circle me-1"></i>Quiz</a></div>
+    <div class="col"><a href="/vf/{{ module_name }}" class="btn text-white btn-pill w-100 py-2" style="background:var(--primary-blue)"><i class="fas fa-bullseye me-1"></i>Vrai/Faux</a></div>
+    <div class="col"><a href="/flashcards/{{ module_name }}" class="btn text-white btn-pill w-100 py-2" style="background:var(--primary-teal)"><i class="fas fa-layer-group me-1"></i>Flashcards</a></div>
+    <div class="col"><a href="/matching/{{ module_name }}" class="btn text-white btn-pill w-100 py-2" style="background:var(--primary-purple)"><i class="fas fa-puzzle-piece me-1"></i>Association</a></div>
+    <div class="col"><a href="/dashboard" class="btn text-white btn-pill w-100 py-2" style="background:var(--primary-dark)"><i class="fas fa-home me-1"></i>Accueil</a></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const mapData = {{ concept_map | tojson }};
+function showView(view) {
+  const c = document.getElementById('viewCourse');
+  const m = document.getElementById('viewMap');
+  const bc = document.getElementById('btnCourse');
+  const bm = document.getElementById('btnMap');
+  if (view === 'course') {
+    c.classList.remove('d-none');
+    m.classList.add('d-none');
+    bc.className = 'btn btn-pill text-white flex-fill active';
+    bc.style.background = 'var(--primary-dark)';
+    bm.className = 'btn btn-pill flex-fill';
+    bm.style.background = 'transparent';
+    bm.style.color = 'var(--primary-dark)';
+    bm.style.border = '2px solid var(--primary-dark)';
+  } else {
+    c.classList.add('d-none');
+    m.classList.remove('d-none');
+    bc.className = 'btn btn-pill flex-fill';
+    bc.style.background = 'transparent';
+    bc.style.color = 'var(--primary-dark)';
+    bc.style.border = '2px solid var(--primary-dark)';
+    bm.className = 'btn btn-pill text-white flex-fill active';
+    bm.style.background = 'var(--primary-dark)';
+    renderMap();
+  }
+}
+let rendered = false;
+function renderMap() {
+  if (rendered) return;
+  rendered = true;
+  const container = document.getElementById('viewMap');
+  if (!mapData || !mapData.nodes) {
+    container.innerHTML = '<p class="text-center text-muted py-5">Carte non disponible</p>';
+    return;
+  }
+  mapData.nodes.forEach(function(node, ni) {
+    const card = document.createElement('div');
+    card.className = 'card shadow-sm mb-3 card-hover cursor-pointer';
+    card.onclick = function() { openDetail(ni); };
+    const row = document.createElement('div');
+    row.className = 'row g-0';
+    const accentCol = document.createElement('div');
+    accentCol.className = 'col-auto';
+    const accent = document.createElement('div');
+    accent.style.cssText = 'width:6px;height:100%;background:' + node.color + ';border-radius:12px 0 0 12px';
+    accentCol.appendChild(accent);
+    row.appendChild(accentCol);
+    const bodyCol = document.createElement('div');
+    bodyCol.className = 'col ps-2';
+    const body = document.createElement('div');
+    body.className = 'card-body py-3 px-3';
+    const titleRow = document.createElement('div');
+    titleRow.className = 'd-flex justify-content-between align-items-center';
+    const title = document.createElement('span');
+    title.className = 'fw-bold';
+    title.style.color = node.color;
+    title.textContent = (node.icon || '') + ' ' + node.label;
+    titleRow.appendChild(title);
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-sm text-white border-0';
+    btn.style.background = node.color;
+    btn.style.borderRadius = '11px';
+    btn.textContent = 'details →';
+    btn.onclick = function(e) { e.stopPropagation(); openDetail(ni); };
+    titleRow.appendChild(btn);
+    body.appendChild(titleRow);
+    const tags = document.createElement('div');
+    tags.className = 'd-flex flex-wrap gap-1 mt-2';
+    (node.items || []).slice(0, 4).forEach(function(item, ii) {
+      const kw = item.split(':')[0].split('(')[0].split('—')[0].trim().slice(0, 20);
+      const tag = document.createElement('button');
+      tag.className = 'btn btn-sm text-white border-0';
+      tag.style.background = node.color;
+      tag.style.borderRadius = '8px';
+      tag.style.fontSize = '.7rem';
+      tag.style.padding = '2px 7px';
+      tag.textContent = kw;
+      tag.onclick = function(e) { e.stopPropagation(); openDetail(ni, ii); };
+      tags.appendChild(tag);
+    });
+    body.appendChild(tags);
+    bodyCol.appendChild(body);
+    row.appendChild(bodyCol);
+    card.appendChild(row);
+    container.appendChild(card);
+  });
+}
+function openDetail(idx, itemIdx) {
+  const node = mapData.nodes[idx];
+  const color = node.color;
+  const icon = node.icon || '';
+  const title = itemIdx !== undefined ? icon + ' ' + node.label + ' — ' + node.items[itemIdx].split(':')[0].split('(')[0].split('—')[0].trim() : icon + ' ' + node.label;
+  let itemsHtml = '';
+  (node.items || []).forEach(function(item, i) {
+    const highlight = i === itemIdx ? ' style="font-weight:bold;color:' + color + ';background:#e8f0fe;border-radius:4px;padding:2px 6px;list-style-type:none;margin-left:0"' : '';
+    itemsHtml += '<li' + highlight + '>' + (i === itemIdx ? '▶ ' : '') + item + '</li>';
+  });
+  const overlay = document.createElement('div');
+  overlay.className = 'modal d-block';
+  overlay.style.background = 'rgba(0,0,0,.4)';
+  overlay.onclick = function(e) { if (e.target === overlay) { overlay.remove(); document.body.classList.remove('modal-open'); } };
+  const dlg = document.createElement('div');
+  dlg.className = 'modal-dialog modal-dialog-centered';
+  dlg.style.maxWidth = '560px';
+  const content = document.createElement('div');
+  content.className = 'modal-content border-0 rounded-4 overflow-hidden';
+  const hdr = document.createElement('div');
+  hdr.className = 'modal-header border-0 text-white';
+  hdr.style.background = color;
+  hdr.innerHTML = '<h5 class="modal-title fw-bold">' + title + '</h5>';
+  content.appendChild(hdr);
+  const body = document.createElement('div');
+  body.className = 'modal-body';
+  const det = document.createElement('p');
+  det.className = 'small lh-lg';
+  det.textContent = node.details || '';
+  body.appendChild(det);
+  const itmBox = document.createElement('div');
+  itmBox.className = 'rounded-3 p-3 mb-2';
+  itmBox.style.background = '#ede9fe';
+  itmBox.innerHTML = '<h6 class="fw-bold mb-2" style="color:var(--primary-purple)"><i class="fas fa-thumbtack me-1"></i>Points clés</h6><ul class="small ps-3 mb-0">' + itemsHtml + '</ul>';
+  body.appendChild(itmBox);
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'btn text-white w-100 border-0 py-2';
+  closeBtn.style.background = color;
+  closeBtn.style.borderRadius = '12px';
+  closeBtn.textContent = 'Fermer';
+  closeBtn.onclick = function() { overlay.remove(); document.body.classList.remove('modal-open'); };
+  body.appendChild(closeBtn);
+  content.appendChild(body);
+  dlg.appendChild(content);
+  overlay.appendChild(dlg);
+  document.body.appendChild(overlay);
+  document.body.classList.add('modal-open');
+}
+</script>
+{% endblock %}

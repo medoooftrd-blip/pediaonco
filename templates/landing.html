@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}PédiaOnco{% endblock %}
+{% block content %}
+<div class="gradient-blue text-white text-center py-5 px-3">
+  <i class="fas fa-hospital fa-3x mb-3"></i>
+  <h1 class="fw-bold">PédiaOnco</h1>
+  <p class="text-white-50 mb-0">Apprentissage — Soins pédiatriques en oncologie</p>
+</div>
+<div class="container py-4" style="max-width:600px">
+  <div class="card shadow-sm mb-3">
+    <div class="accent-stripe" style="background:var(--primary-blue)"></div>
+    <div class="card-body text-center py-4">
+      <i class="fas fa-graduation-cap fa-3x mb-3" style="color:var(--primary-blue)"></i>
+      <h5 class="fw-bold text-dark-primary">Je suis étudiant</h5>
+      <p class="text-muted small">Accéder aux cours, quiz<br>et suivre ma progression</p>
+      <a href="/student" class="btn btn-pill text-white px-4" style="background:var(--primary-blue)"><i class="fas fa-key me-2"></i>Se connecter</a>
+    </div>
+  </div>
+  <div class="card shadow-sm mb-3">
+    <div class="accent-stripe" style="background:var(--primary-purple)"></div>
+    <div class="card-body text-center py-4">
+      <i class="fas fa-chalkboard-teacher fa-3x mb-3" style="color:var(--primary-purple)"></i>
+      <h5 class="fw-bold text-purple">Je suis enseignant</h5>
+      <p class="text-muted small">Gérer les cours, questions,<br>quiz et voir les résultats</p>
+      <a href="/teacher" class="btn btn-pill text-white px-4" style="background:var(--primary-purple)"><i class="fas fa-lock me-2"></i>Accès enseignant</a>
+    </div>
+  </div>
+  <div class="d-flex justify-content-center gap-2 py-3">
+    <span class="d-inline-block rounded-circle" style="width:10px;height:10px;background:var(--primary-blue)"></span>
+    <span class="d-inline-block rounded-circle" style="width:10px;height:10px;background:var(--primary-green)"></span>
+    <span class="d-inline-block rounded-circle" style="width:10px;height:10px;background:var(--primary-amber)"></span>
+    <span class="d-inline-block rounded-circle" style="width:10px;height:10px;background:var(--primary-red)"></span>
+    <span class="d-inline-block rounded-circle" style="width:10px;height:10px;background:var(--primary-purple)"></span>
+  </div>
+</div>
+{% endblock %}

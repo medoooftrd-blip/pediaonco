@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Carte conceptuelle — {{ module_name }} — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-blue text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/module/{{ module_name }}" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1 text-truncate">{{ data.emoji }} Carte conceptuelle — {{ data.title }}</span>
+  <a href="/dashboard" class="btn btn-outline-light btn-sm btn-pill">Accueil</a>
+</nav>
+<div class="container py-3" style="max-width:800px">
+  {% for node in data.nodes %}
+  <div class="card shadow-sm mb-3 card-hover cursor-pointer" onclick="openModal({{ loop.index0 }})">
+    <div class="row g-0">
+      <div class="col-auto">
+        <div style="width:6px;height:100%;background:{{ node.color }};border-radius:12px 0 0 12px"></div>
+      </div>
+      <div class="col">
+        <div class="card-body py-3 px-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-bold" style="color:{{ node.color }}">{{ node.icon }} {{ node.label }}</span>
+            <button class="btn btn-sm text-white border-0" style="background:{{ node.color }};border-radius:11px;font-size:.7rem;padding:6px 12px" onclick="event.stopPropagation();openModal({{ loop.index0 }})">Cliquer ici pour details <i class="fas fa-arrow-right ms-1"></i></button>
+          </div>
+          <div class="d-flex flex-wrap gap-1 mt-2">
+            {% for item in node['items'][:4] %}
+            {% set kw = item.split(':')[0].split('(')[0].split('—')[0].strip()[:20] %}
+            <span class="badge text-white" style="background:{{ node.color }};font-size:.7rem;font-weight:700;border-radius:8px;cursor:pointer" onclick="event.stopPropagation();openModal({{ loop.parentloop.index0 }}, {{ loop.index0 }})">{{ kw }}</span>
+            {% endfor %}
+          </div>
+          <small class="text-muted float-end mt-1" style="font-size:.72rem"><i class="fas fa-hand-pointer me-1"></i>Cliquez pour détail</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="text-center py-3">
+    <a href="/module/{{ module_name }}" class="btn text-white btn-pill px-4 py-2" style="background:var(--primary-dark)"><i class="fas fa-arrow-left me-2"></i>Retour au cours</a>
+  </div>
+</div>
+
+<div class="modal fade" id="modal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg" style="max-width:560px">
+    <div class="modal-content border-0 rounded-4 overflow-hidden">
+      <div class="modal-header text-white border-0" id="modal-header">
+        <h5 class="modal-title fw-bold" id="modal-title"></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h6 class="fw-bold"><i class="fas fa-book-open me-1"></i>Résumé détaillé</h6>
+        <p class="small lh-lg" id="modal-details"></p>
+        <div class="rounded-3 p-3 mb-2" style="background:#ede9fe">
+          <h6 class="fw-bold mb-2" style="color:var(--primary-purple)"><i class="fas fa-thumbtack me-1"></i>Points clés</h6>
+          <ul class="small ps-3 mb-0" id="modal-items"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const nodes = {{ data.nodes | tojson }};
+function openModal(idx, itemIdx) {
+  const node = nodes[idx];
+  document.getElementById('modal-header').style.background = node.color;
+  const titleEl = document.getElementById('modal-title');
+  if (itemIdx !== undefined) {
+    titleEl.textContent = (node.icon || '') + ' ' + node.label + ' — ' + (node.items[itemIdx] || '').split(':')[0].split('(')[0].split('—')[0].trim();
+  } else {
+    titleEl.textContent = (node.icon || '') + ' ' + node.label;
+  }
+  document.getElementById('modal-details').textContent = node.details || '';
+  const list = document.getElementById('modal-items');
+  list.innerHTML = '';
+  (node.items || []).forEach(function(item, i) {
+    const li = document.createElement('li');
+    li.textContent = item;
+    if (i === itemIdx) {
+      li.style.fontWeight = 'bold';
+      li.style.color = node.color;
+      li.style.background = '#e8f0fe';
+      li.style.borderRadius = '4px';
+      li.style.padding = '2px 6px';
+    }
+    list.appendChild(li);
+  });
+  const modal = new bootstrap.Modal(document.getElementById('modal'));
+  modal.show();
+}
+</script>
+{% endblock %}

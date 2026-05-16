@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Absences — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-red text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/teacher/panel" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1"><i class="fas fa-clipboard-list me-2"></i>Suivi des absences</span>
+</nav>
+<div class="container py-3" style="max-width:600px">
+  <div class="d-flex gap-2 flex-wrap mb-3 align-items-center">
+    <form method="get" action="/teacher/attendance" class="d-flex gap-2 flex-grow-1">
+      <input type="date" name="date" value="{{ date }}" class="form-control rounded-4" style="max-width:200px">
+      <button type="submit" class="btn text-white btn-pill" style="background:var(--primary-blue)"><i class="fas fa-sync me-1"></i>Actualiser</button>
+    </form>
+    <a href="/teacher/attendance?date={{ today }}" class="btn text-white btn-pill" style="background:var(--primary-dark)"><i class="fas fa-calendar-day me-1"></i>Aujourd'hui</a>
+    <form method="post" action="/teacher/attendance/clear" class="d-inline" onsubmit="return confirm('Supprimer tout l\'historique ?')">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn text-white btn-pill" style="background:var(--primary-red)"><i class="fas fa-trash me-2"></i>Effacer l'historique</button>
+    </form>
+  </div>
+  {% for s in students %}
+  {% set student_logs = logs.get(s.id, []) %}
+  <div class="card shadow-sm p-3 mb-2 d-flex flex-row align-items-center gap-3 flex-wrap">
+    <span class="fw-semibold small flex-grow-1"><i class="fas fa-user me-1"></i>{{ s.name }}</span>
+    {% if student_logs %}
+    {% set first_in = student_logs[0].login_time %}
+    {% set last_out = '' %}
+    {% for lg in student_logs[::-1] %}{% if lg.logout_time %}{% set last_out = lg.logout_time %}{% endif %}{% endfor %}
+    <span class="small text-muted">
+      <i class="fas fa-sign-in-alt me-1"></i>{{ first_in[11:16] }}{% if last_out %} | <i class="fas fa-sign-out-alt me-1"></i>{{ last_out[11:16] }}{% endif %}
+    </span>
+    <span class="small" style="color:var(--primary-green)"><i class="fas fa-check-circle me-1"></i>{{ student_logs|length }} session(s)</span>
+    {% else %}
+    <span class="small" style="color:var(--primary-red)"><i class="fas fa-times-circle me-1"></i>Aucune connexion</span>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

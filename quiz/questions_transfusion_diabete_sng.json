@@ -1,0 +1,222 @@
+[
+  {
+    "question": "Quelle est la dose de concentré de globules rouges (CGR) recommandée chez l'enfant pour augmenter l'hémoglobine de 1 g/dL ?",
+    "options": [
+      "1-2 mL/kg",
+      "3-4 mL/kg",
+      "5-6 mL/kg",
+      "7-8 mL/kg"
+    ],
+    "correct": 1,
+    "explanation": "Chez l'enfant, 3-4 mL/kg de CGR permettent d'augmenter l'hémoglobine d'environ 1 g/dL."
+  },
+  {
+    "question": "Quel est le mode de conservation des plaquettes pour transfusion ?",
+    "options": [
+      "Congélation à -25°C",
+      "Réfrigération à 4°C",
+      "Température ambiante sous agitation",
+      "Température ambiante sans agitation"
+    ],
+    "correct": 2,
+    "explanation": "Les plaquettes se conservent à température ambiante, sous agitation constante, pendant 5 à 7 jours."
+  },
+  {
+    "question": "Quel est le calcul du rendement plaquettaire (CCI) attendu après transfusion de plaquettes ?",
+    "options": [
+      "CCI > 3",
+      "CCI > 5",
+      "CCI > 7",
+      "CCI > 10"
+    ],
+    "correct": 2,
+    "explanation": "La valeur attendue du CCI (Corrected Count Increment) est supérieure à 7."
+  },
+  {
+    "question": "Quel groupe de plasma peut être transfusé en urgence vitale à tout patient ?",
+    "options": [
+      "Plasma A",
+      "Plasma B",
+      "Plasma AB",
+      "Plasma O"
+    ],
+    "correct": 2,
+    "explanation": "Le plasma AB peut être transfusé à tout patient en urgence vitale immédiate car il ne contient ni anticorps anti-A ni anti-B."
+  },
+  {
+    "question": "Quelle est la conduite immédiate devant une réaction fébrile pendant une transfusion ?",
+    "options": [
+      "Augmenter le débit de la transfusion",
+      "Arrêter la transfusion et prévenir le médecin",
+      "Administrer un antihistaminique et continuer",
+      "Ralentir le débit et surveiller"
+    ],
+    "correct": 1,
+    "explanation": "Devant une réaction fébrile, il faut arrêter immédiatement la transfusion, vérifier la compatibilité et prévenir le médecin."
+  },
+  {
+    "question": "Quels sont les signes cliniques de l'acidocétose diabétique ?",
+    "options": [
+      "Bradycardie, hypothermie, pâleur",
+      "Polyurie, polydipsie, respiration de Kussmaul",
+      "Hypertension, bradycardie, œdème",
+      "Toux, fièvre, crépitants pulmonaires"
+    ],
+    "correct": 1,
+    "explanation": "L'acidocétose se manifeste par une polyurie, polydipsie, déshydratation, douleurs abdominales, respiration de Kussmaul et odeur cétonique."
+  },
+  {
+    "question": "Quel est le pH sanguin caractéristique d'une acidose métabolique lors d'une acidocétose ?",
+    "options": [
+      "pH > 7,45",
+      "pH = 7,40",
+      "pH < 7,3",
+      "pH = 7,35"
+    ],
+    "correct": 2,
+    "explanation": "L'acidocétose se caractérise par un pH < 7,3 (acidose métabolique)."
+  },
+  {
+    "question": "Quelle est la dose initiale d'insuline IV recommandée dans l'acidocétose diabétique ?",
+    "options": [
+      "0,01-0,03 UI/kg/h",
+      "0,05-0,1 UI/kg/h",
+      "0,2-0,3 UI/kg/h",
+      "0,5-1 UI/kg/h"
+    ],
+    "correct": 1,
+    "explanation": "L'insulinothérapie IV en continu est de 0,05-0,1 UI/kg/h d'insuline rapide, débutée après 1-2h de réhydratation."
+  },
+  {
+    "question": "Quelle est la première étape de la prise en charge d'une acidocétose diabétique ?",
+    "options": [
+      "Insulinothérapie immédiate",
+      "Réhydratation IV avec sérum salé 0,9%",
+      "Administration de bicarbonate",
+      "Correction du potassium"
+    ],
+    "correct": 1,
+    "explanation": "La réhydratation IV avec sérum salé 0,9% sans insuline pendant 1-2 heures est la première étape essentielle."
+  },
+  {
+    "question": "Quelle est la conduite devant une hypoglycémie < 3,3 mmol/L chez un patient conscient ?",
+    "options": [
+      "1 ampoule G30% IVD",
+      "2 ampoules G30% IVD",
+      "Administration orale de sucre",
+      "Glucagon IM"
+    ],
+    "correct": 2,
+    "explanation": "Chez un patient conscient avec glycémie < 3,3 mmol/L, on administre du sucre par voie orale : 3 morceaux de sucre ou 20 cl de jus de fruit."
+  },
+  {
+    "question": "Quelle est l'indication principale d'une sonde gastrique ?",
+    "options": [
+      "Administration de médicaments IV",
+      "Alimentation entérale",
+      "Ventilation mécanique",
+      "Drainage thoracique"
+    ],
+    "correct": 1,
+    "explanation": "La sonde gastrique est indiquée pour l'alimentation entérale, le lavage gastrique, l'aspiration des sécrétions et la réhydratation."
+  },
+  {
+    "question": "Quelle est une contre-indication absolue à la pose d'une sonde gastrique ?",
+    "options": [
+      "Varices œsophagiennes",
+      "Troubles de la coagulation",
+      "Traumatisme crânien avec suspicion de fracture de la base du crâne",
+      "Déviation de la cloison nasale"
+    ],
+    "correct": 2,
+    "explanation": "Le traumatisme crânien avec suspicion de fracture de la base du crâne est une contre-indication absolue (risque d'introduction intracrânienne de la sonde)."
+  },
+  {
+    "question": "Quelle technique est recommandée pour vérifier le positionnement d'une sonde gastrique ?",
+    "options": [
+      "Insufflation d'air avec auscultation",
+      "Mesure externe et contrôle radiologique en cas de doute",
+      "Injection d'eau stérile",
+      "Aspiration de liquide gastrique uniquement"
+    ],
+    "correct": 1,
+    "explanation": "L'insufflation d'air avec auscultation n'est pas fiable. On vérifie par la mesure externe et un contrôle radiologique est demandé en cas de doute."
+  },
+  {
+    "question": "Quelle voie privilégier pour la pose d'une sonde gastrique chez un nourrisson de moins de 3 mois ?",
+    "options": [
+      "Voie nasale",
+      "Voie orale",
+      "Voie transpylorique",
+      "Indifféremment nasale ou orale"
+    ],
+    "correct": 1,
+    "explanation": "Chez le nourrisson de moins de 3 mois, la respiration est uniquement nasale, donc on privilégie la voie orale."
+  },
+  {
+    "question": "Quelle est la fréquence recommandée pour vérifier l'emplacement d'une sonde gastrique ?",
+    "options": [
+      "1 fois par jour",
+      "1 fois par heure aux premiers soins",
+      "1 fois par semaine",
+      "Uniquement lors de la pose"
+    ],
+    "correct": 1,
+    "explanation": "L'emplacement doit être vérifié 1x par heure aux premiers soins chez le patient, et quotidiennement ensuite."
+  },
+  {
+    "question": "Comment prévenir une escarre liée à une sonde gastrique ?",
+    "options": [
+      "Fixer la sonde en un seul point",
+      "Mobiliser la sonde 1x/j et varier les points de fixation",
+      "Utiliser un adhésif plus fort",
+      "Ne pas toucher à la sonde"
+    ],
+    "correct": 1,
+    "explanation": "Il faut mobiliser la sonde 1x/j, varier les points de fixation et nettoyer les narines avec des compresses humidifiées."
+  },
+  {
+    "question": "Quelle est la conduite en cas de suspicion de perforation de l'œsophage lors de la pose d'une sonde gastrique ?",
+    "options": [
+      "Continuer la pose doucement",
+      "Retirer la sonde et réessayer par l'autre narine",
+      "Avertir le médecin immédiatement",
+      "Administrer un antibiotique"
+    ],
+    "correct": 2,
+    "explanation": "En cas de doute sur une lésion ou perforation, il faut immédiatement avertir le médecin."
+  },
+  {
+    "question": "Quelle complication peut survenir en cas de délogement de la sonde gastrique ?",
+    "options": [
+      "Constipation",
+      "Broncho-aspiration et infection pulmonaire",
+      "Hyperglycémie",
+      "Hypertension artérielle"
+    ],
+    "correct": 1,
+    "explanation": "Le délogement de la sonde expose à un risque de broncho-aspiration et d'infection pulmonaire si l'alimentation passe dans les poumons."
+  },
+  {
+    "question": "Pendant combien de temps faut-il maintenir le patient en position demi-assise après une alimentation par sonde gastrique ?",
+    "options": [
+      "30 minutes",
+      "1 heure",
+      "2 heures",
+      "4 heures"
+    ],
+    "correct": 2,
+    "explanation": "Le patient doit rester en position demi-assise ou assise pendant la nutrition et 2 heures après la fin de celle-ci."
+  },
+  {
+    "question": "Quel examen doit-on demander en cas de doute sur le bon positionnement d'une sonde gastrique ?",
+    "options": [
+      "Échographie abdominale",
+      "Radiographie du thorax/abdomen",
+      "Scanner cérébral",
+      "IRM gastrique"
+    ],
+    "correct": 1,
+    "explanation": "En cas de doute sur l'emplacement de la sonde, il faut demander un contrôle radiologique au médecin responsable."
+  }
+]

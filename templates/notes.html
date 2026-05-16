@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Notes — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-blue text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/dashboard" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1"><i class="fas fa-sticky-note me-2"></i>Mes notes</span>
+</nav>
+<div class="container py-3" style="max-width:700px">
+  <div class="card shadow-sm p-4 mb-3">
+    <h5 class="fw-bold text-dark-primary"><i class="fas fa-plus-circle me-2"></i>Ajouter une note</h5>
+    <form method="post" action="/notes/create">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-2">
+        <select class="form-select rounded-4" name="module">
+          <option value="">Module (optionnel)</option>
+          {% for mod in modules %}
+          <option value="{{ mod }}">{{ mod }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-2">
+        <textarea class="form-control rounded-4" name="content" rows="4" placeholder="Écrivez votre note ici..." required></textarea>
+      </div>
+      <button type="submit" class="btn text-white btn-pill" style="background:var(--primary-teal)"><i class="fas fa-save me-2"></i>Enregistrer</button>
+    </form>
+  </div>
+
+  <h6 class="fw-bold text-dark-primary mt-3 mb-2"><i class="fas fa-list me-2"></i>Notes récentes</h6>
+  {% if notes %}
+  {% for n in notes %}
+  <div class="card shadow-sm p-3 mb-2">
+    <div class="d-flex justify-content-between align-items-start">
+      <div class="flex-grow-1">
+        {% if n.module_name %}
+        <span class="badge text-white mb-1" style="background:var(--primary-teal);font-size:.7rem">{{ n.module_name }}</span>
+        {% endif %}
+        <p class="small mb-1">{{ n.content }}</p>
+        <small class="text-muted">{{ n.created_at[:16] if n.created_at else '' }}</small>
+      </div>
+      <form method="post" action="/notes/delete/{{ n.id }}" class="ms-2" onsubmit="return confirm('Supprimer cette note ?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-sm text-white" style="background:var(--primary-red);border-radius:10px;padding:4px 10px;font-size:.75rem"><i class="fas fa-trash"></i></button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="text-center py-5 text-muted">
+    <i class="fas fa-sticky-note fa-3x mb-3"></i>
+    <p>Aucune note pour le moment.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

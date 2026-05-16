@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ sname }} — Détails{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width:600px">
+  <a href="/teacher/panel" class="btn text-white btn-pill mb-3" style="background:var(--primary-dark)"><i class="fas fa-arrow-left me-2"></i>Retour</a>
+  <h4 class="fw-bold text-dark-primary"><i class="fas fa-user-graduate me-2"></i>{{ sname }}</h4>
+  {% for p in progress %}
+  {% set score = p.last_score or 0 %}
+  {% set color = "#059669" if score >= 75 else "#d97706" if score >= 50 else "#dc2626" %}
+  <div class="card shadow-sm p-3 mb-2">
+    <div class="fw-semibold small">{{ p.module_name }}</div>
+    <div class="small text-muted">{{ p.questions_correct }}/{{ p.questions_answered }} ({{ score }}%)</div>
+    <div class="progress mt-2" style="height:6px;border-radius:4px">
+      <div class="progress-bar" role="progressbar" style="width:{{ score }}%;background:{{ color }};border-radius:4px" aria-valuenow="{{ score }}" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+  </div>
+  {% endfor %}
+  {% if sessions %}
+  <h6 class="fw-bold text-dark-primary mt-3 mb-2">Dernières sessions</h6>
+  {% for s in sessions[:5] %}
+  <div class="card shadow-sm p-3 mb-1">
+    <small>{{ s.module_name }} — {{ s.score }}/{{ s.total }} ({{ s.completed_at[:16] if s.completed_at else '' }})</small>
+  </div>
+  {% endfor %}
+  {% endif %}
+  <a href="/teacher/panel" class="btn text-white btn-pill mt-3" style="background:var(--primary-dark)"><i class="fas fa-arrow-left me-2"></i>Retour</a>
+</div>
+{% endblock %}

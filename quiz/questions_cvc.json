@@ -1,0 +1,222 @@
+[
+  {
+    "question": "Quelle est la fréquence recommandée de changement du pansement transparent du CVC ?",
+    "options": [
+      "Tous les 2 jours",
+      "Tous les 4 jours",
+      "Tous les 8 jours",
+      "Toutes les 24 heures"
+    ],
+    "correct": 2,
+    "explanation": "Le pansement transparent du CVC se change tous les 8 jours. Le pansement non transparent se change tous les 2 jours. Tout pansement décollé, humide ou souillé doit être changé immédiatement."
+  },
+  {
+    "question": "Quel volume de NaCl 0,9% faut-il utiliser pour le rinçage pulsé du CVC en l'absence de perfusion ?",
+    "options": [
+      "5 ml minimum 1x/j",
+      "10 ml minimum 1x/j",
+      "20 ml minimum 1x/j",
+      "50 ml minimum 1x/j"
+    ],
+    "correct": 1,
+    "explanation": "En l'absence de perfusion, le rinçage pulsé du CVC se fait avec minimum 10 ml de NaCl 0,9%, 1 fois par jour. Ce rinçage prévient l'obstruction et la thrombose."
+  },
+  {
+    "question": "Quelle voie du cathéter trilumière est la plus longue et arrive jusqu'à l'oreillette droite ?",
+    "options": [
+      "Voie proximale (18G)",
+      "Voie médiane (18G)",
+      "Voie distale (16G)",
+      "Toutes les voies ont la même longueur"
+    ],
+    "correct": 2,
+    "explanation": "La voie distale (16G, 0,6 ml) est la voie la plus longue — elle va jusqu'à l'oreillette droite. Elle est utilisée pour : mesure de la PVC, hydratation, transfusion, cytostatiques, hémocultures."
+  },
+  {
+    "question": "Quelle est la fréquence de changement des lignes de perfusion du CVC (hors alimentation parentérale) ?",
+    "options": [
+      "Toutes les 24 heures",
+      "Tous les 2 jours",
+      "Tous les 4 jours",
+      "Toutes les 72 heures"
+    ],
+    "correct": 2,
+    "explanation": "Les lignes de perfusion (tubulure, rallonge, prolongateur, robinet, rampe) doivent être changées tous les 4 jours. Exception : alimentation parentérale avec ou sans lipides = toutes les 24 heures."
+  },
+  {
+    "question": "Quelle est une indication de pose d'un CVC ?",
+    "options": [
+      "Prise de sang veineuse simple",
+      "Chimiothérapie sur longue durée",
+      "Injection IM unique",
+      "Traitement oral"
+    ],
+    "correct": 1,
+    "explanation": "Le CVC est indiqué pour les chimiothérapies sur longue durée, l'administration de solutés hypertoniques ou irritants, et l'alimentation parentérale prolongée."
+  },
+  {
+    "question": "Quel est le risque principal lié à un défaut d'étanchéité du pansement de CVC ?",
+    "options": [
+      "Hémorragie",
+      "Infection",
+      "Embolie gazeuse",
+      "Thrombose"
+    ],
+    "correct": 1,
+    "explanation": "Le risque principal d'un pansement non étanche est l'infection. La barrière protectrice est compromise, permettant aux micro-organismes de migrer le long du cathéter."
+  },
+  {
+    "question": "Quel geste permet de prévenir l'obstruction d'un CVC ?",
+    "options": [
+      "Le clampage systématique",
+      "Le rinçage pulsé au NaCl 0,9%",
+      "L'immobilisation du bras",
+      "L'application d'un pansement compressif"
+    ],
+    "correct": 1,
+    "explanation": "Le rinçage pulsé au NaCl 0,9% (10-20 ml) prévient l'obstruction du cathéter en créant des turbulences qui empêchent le dépôt de fibrine et de caillots."
+  },
+  {
+    "question": "Quelle est la durée de conservation d'un pansement transparent non décollé sur CVC ?",
+    "options": [
+      "24 heures",
+      "4 jours",
+      "7-8 jours",
+      "15 jours"
+    ],
+    "correct": 2,
+    "explanation": "Un pansement transparent non décollé, sec et propre se conserve 7 à 8 jours. Il doit être changé immédiatement s'il est décollé, humide ou souillé."
+  },
+  {
+    "question": "Une contre-indication à la pose d'un CVC est :",
+    "options": [
+      "Traitement chimiothérapique long",
+      "Infection locale au site d'insertion",
+      "Alimentation parentérale",
+      "Mauvaise voie veineuse périphérique"
+    ],
+    "correct": 1,
+    "explanation": "L'infection locale au site d'insertion est une contre-indication à la pose d'un CVC. Autres contre-indications : thrombose veineuse, trouble de la coagulation sévère."
+  },
+  {
+    "question": "En cas d'obstruction persistante d'un CVC, quel produit peut être utilisé ?",
+    "options": [
+      "Sérum physiologique",
+      "Héparine ou urokinase",
+      "Eau oxygénée",
+      "Antibiotique local"
+    ],
+    "correct": 1,
+    "explanation": "En cas d'obstruction persistante, on peut utiliser de l'héparine (prévention de thrombose) ou de l'urokinase (dissolution d'un caillot), sur prescription médicale."
+  },
+  {
+    "question": "Où se situe l'extrémité distale d'un CVC correctement positionné ?",
+    "options": [
+      "Dans l'oreillette gauche",
+      "À la jonction veine cave supérieure / oreillette droite",
+      "Dans la veine fémorale",
+      "Dans la veine jugulaire interne"
+    ],
+    "correct": 1,
+    "explanation": "L'extrémité distale d'un CVC doit se situer à la jonction de la veine cave supérieure et de l'oreillette droite pour un fonctionnement optimal et sécurisé."
+  },
+  {
+    "question": "Quel signe clinique peut évoquer une embolie gazeuse sur CVC ?",
+    "options": [
+      "Toux sèche et dyspnée brutale",
+      "Fièvre et frissons",
+      "Douleur au point de ponction",
+      "Œdème du membre"
+    ],
+    "correct": 1,
+    "explanation": "Une embolie gazeuse se manifeste par une toux sèche, une dyspnée brutale, une hypotension et une tachycardie. C'est une urgence vitale nécessitant une prise en charge immédiate."
+  },
+  {
+    "question": "Quelle est la pression recommandée pour le rinçage d'un CVC ?",
+    "options": [
+      "Pression continue douce",
+      "Pression pulsée (push-pause)",
+      "Haute pression continue",
+      "Aucune pression, gravité seule"
+    ],
+    "correct": 1,
+    "explanation": "Le rinçage pulsé (push-pause) crée des turbulences qui nettoient efficacement la lumière du cathéter, prévenant le dépôt de fibrine et l'obstruction."
+  },
+  {
+    "question": "Quel type de pansement est recommandé pour un CVC car il permet la surveillance du site ?",
+    "options": [
+      "Pansement en gaze",
+      "Pansement transparent",
+      "Pansement compressif",
+      "Pansement hydrocolloïde"
+    ],
+    "correct": 1,
+    "explanation": "Le pansement transparent est recommandé car il permet une inspection visuelle quotidienne du site d'insertion sans défaire le pansement, réduisant les manipulations."
+  },
+  {
+    "question": "Quelle complication mécanique d'un CVC peut survenir lors de la pose ?",
+    "options": [
+      "Infection",
+      "Pneumothorax",
+      "Thrombose veineuse",
+      "Embolie pulmonaire"
+    ],
+    "correct": 1,
+    "explanation": "Le pneumothorax est une complication mécanique possible lors de la pose d'un CVC par voie sous-clavière, due à une ponction pleurale accidentelle."
+  },
+  {
+    "question": "Quelle est la fréquence recommandée de changement des bouchons obturateurs du CVC ?",
+    "options": [
+      "Toutes les 24 heures",
+      "Tous les 3-4 jours",
+      "1 fois par semaine minimum",
+      "1 fois par mois"
+    ],
+    "correct": 2,
+    "explanation": "Les bouchons obturateurs doivent être changés au minimum 1 fois par semaine, ou à chaque changement de ligne de perfusion, pour limiter le risque infectieux."
+  },
+  {
+    "question": "Quel examen permet de confirmer le bon positionnement d'un CVC après sa pose ?",
+    "options": [
+      "Échographie",
+      "Radiographie thoracique",
+      "Scanner cérébral",
+      "IRM"
+    ],
+    "correct": 1,
+    "explanation": "Une radiographie thoracique est systématiquement réalisée après la pose d'un CVC pour vérifier le bon positionnement de l'extrémité du cathéter et exclure un pneumothorax."
+  },
+  {
+    "question": "En cas de suspicion d'infection sur CVC, quel examen est réalisé en premier lieu ?",
+    "options": [
+      "Hémoculture périphérique et sur le cathéter",
+      "Échographie doppler",
+      "Scanner thoracique",
+      "Bilan CRP seule"
+    ],
+    "correct": 1,
+    "explanation": "Des hémocultures (périphérique et par le cathéter) sont réalisées pour identifier le germe. Un diagnostic précoce permet une antibiothérapie ciblée et évite le retrait systématique du cathéter."
+  },
+  {
+    "question": "Quelle est la principale cause d'obstruction d'un CVC à long terme ?",
+    "options": [
+      "Médicaments précipités",
+      "Caillot de fibrine",
+      "Pliure du cathéter",
+      "Dépôt calcaire"
+    ],
+    "correct": 1,
+    "explanation": "La formation d'un caillot de fibrine à l'extrémité du cathéter est la cause la plus fréquente d'obstruction à long terme. Le rinçage pulsé régulier permet de la prévenir."
+  },
+  {
+    "question": "Avant d'utiliser un CVC, quel geste est impératif pour vérifier sa perméabilité ?",
+    "options": [
+      "Aspirer doucement pour vérifier le reflux sanguin",
+      "Injecter 50 ml rapidement",
+      "Chauffer le cathéter",
+      "Masseter la zone d'insertion"
+    ],
+    "correct": 1,
+    "explanation": "Il est impératif d'aspirer doucement pour vérifier le reflux sanguin avant toute administration. L'absence de reflux peut indiquer une obstruction ou un mauvais positionnement."
+  }
+]

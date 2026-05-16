@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Résultats — PédiaOnco{% endblock %}
+{% block content %}
+<div class="gradient-blue text-white text-center py-4 px-3">
+  <h1 class="fs-4 fw-bold"><i class="fas fa-chart-bar me-2"></i>Résultats</h1>
+  <p class="text-white-50 small mb-0">{{ module_name }}</p>
+</div>
+<div class="container py-3" style="max-width:600px">
+  {% set bar_color = "#059669" if pct >= 75 else "#d97706" if pct >= 50 else "#dc2626" %}
+  <div class="card shadow-sm p-4 mb-4 text-center">
+    <div class="display-3 fw-bold" style="color:{{ bar_color }}">{{ pct }}%</div>
+    <p class="text-muted small">{{ score }} / {{ total }} bonnes réponses</p>
+    <div class="progress mx-5" style="height:12px;border-radius:8px">
+      <div class="progress-bar" role="progressbar" style="width:{{ pct }}%;background:{{ bar_color }};border-radius:8px" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+    <div class="fs-4 my-2">{{ '⭐' * stars }}</div>
+    <h5 class="fw-bold text-dark-primary mb-0">{{ msg }}</h5>
+  </div>
+
+  <h6 class="fw-bold text-dark-primary mt-3 mb-2"><i class="fas fa-list me-2"></i>Détail des questions</h6>
+  {% for d in details %}
+  <div class="card shadow-sm p-3 mb-2">
+    <div class="small fw-semibold mb-1">{{ d.num }}. {{ d.question }}</div>
+    {% set ic = "fas fa-check-circle" if d.is_correct else "fas fa-times-circle" %}
+    {% set cl = "#059669" if d.is_correct else "#dc2626" %}
+    <div class="small" style="color:{{ cl }}">
+      <i class="{{ ic }} me-1"></i>Votre réponse : {{ ['A','B','C','D'][d.chosen] }}. {{ d.options[d.chosen] }}
+    </div>
+    {% if not d.is_correct %}
+    <div class="small text-muted">
+      <i class="fas fa-check me-1" style="color:var(--primary-green)"></i>Bonne réponse : {{ ['A','B','C','D'][d.correct] }}. {{ d.options[d.correct] }}
+    </div>
+    {% endif %}
+    <small class="text-muted">{{ d.explanation }}</small>
+  </div>
+  {% endfor %}
+
+  <div class="d-flex gap-2 mt-3 mb-4">
+    {% if wrong %}
+    <a href="/quiz/review" class="btn text-white btn-pill flex-fill" style="background:var(--primary-amber)"><i class="fas fa-redo me-2"></i>Revoir les incorrectes</a>
+    {% endif %}
+    <a href="/dashboard" class="btn text-white btn-pill flex-fill" style="background:var(--primary-dark)"><i class="fas fa-home me-2"></i>Retour à l'accueil</a>
+  </div>
+</div>
+{% endblock %}

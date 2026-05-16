@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Association — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="text-white px-3 py-3 d-flex align-items-center gap-2" style="background:linear-gradient(135deg,var(--primary-dark),var(--primary-purple))">
+  <a href="/dashboard" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1">{{ emoji }} Association — {{ module_name }}</span>
+</nav>
+<div class="container py-3" style="max-width:700px" id="app">
+  <p class="text-muted small mb-3"><i class="fas fa-info-circle me-1"></i>Cliquez sur un élément, puis sur la catégorie correspondante :</p>
+  <div class="row g-2 mb-3" id="cats"></div>
+  <div class="d-flex flex-column gap-2" id="items"></div>
+  <div id="done" class="d-none card shadow-sm p-4 text-center">
+    <h4 class="fw-bold text-dark-primary"><i class="fas fa-party me-2"></i>Félicitations !</h4>
+    <p class="text-muted small">Tous les éléments ont été classés correctement.</p>
+    <a href="/dashboard" class="btn text-white btn-pill px-4 py-2 mx-auto" style="background:var(--primary-dark)"><i class="fas fa-home me-2"></i>Retour à l'accueil</a>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const game = {{ game | tojson }};
+if (!game || !game.categories || !game.items) {
+  document.getElementById('app').innerHTML = '<p class="text-center text-muted py-4">Jeu non disponible pour ce module.</p><a href="/dashboard" class="btn btn-pill" style="background:var(--primary-dark);color:#fff">Retour</a>';
+} else {
+  const cats = game.categories, items = game.items;
+  const assigned = {};
+  cats.forEach(c => assigned[c] = []);
+  let remaining = [...items];
+  let selected = null;
+  const colors = ['#2563eb','#059669','#7c3aed','#d97706','#0d9488'];
+  function render() {
+    const cEl = document.getElementById('cats');
+    cEl.innerHTML = '';
+    cats.forEach((cat, i) => {
+      const total = items.filter(x => x.category === cat).length;
+      const done = assigned[cat].length;
+      const col = document.createElement('div');
+      col.className = 'col';
+      const btn = document.createElement('button');
+      btn.className = 'btn text-white w-100 py-3';
+      btn.style.background = colors[i % colors.length];
+      btn.style.borderRadius = '12px';
+      btn.style.fontSize = '.85rem';
+      btn.style.fontWeight = '700';
+      btn.innerHTML = '<i class="fas fa-folder me-1"></i>'+cat+'<br><small>('+done+'/'+total+')</small>';
+      btn.onclick = () => assign(cat);
+      col.appendChild(btn);
+      cEl.appendChild(col);
+    });
+    const iEl = document.getElementById('items');
+    iEl.innerHTML = '';
+    remaining.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'card shadow-sm p-3 cursor-pointer';
+      div.style.border = selected === item ? '2px solid var(--primary-blue)' : '2px solid transparent';
+      div.innerHTML = '<span class="small"><i class="fas fa-grip-lines me-2 text-muted"></i>'+item.text+'</span>';
+      div.onclick = () => {
+        if (selected === item) { selected = null; render(); return; }
+        selected = item;
+        render();
+      };
+      iEl.appendChild(div);
+    });
+  }
+  function assign(cat) {
+    if (!selected) return;
+    if (selected.category === cat) {
+      const idx = remaining.indexOf(selected);
+      if (idx > -1) remaining.splice(idx, 1);
+      assigned[cat].push(selected);
+      selected = null;
+      render();
+      if (remaining.length === 0) {
+        document.getElementById('done').classList.remove('d-none');
+      }
+    } else {
+      selected = null;
+      render();
+    }
+  }
+  render();
+}
+</script>
+{% endblock %}

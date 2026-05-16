@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Questions — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-blue text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/teacher/panel" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1"><i class="fas fa-question-circle me-2"></i>Gestion des questions</span>
+  <a href="/teacher/logout" class="btn btn-outline-light btn-sm btn-pill">Déconnexion</a>
+</nav>
+<div class="container py-3" style="max-width:700px">
+  <div class="card shadow-sm p-4 mb-3">
+    <h5 class="fw-bold text-dark-primary"><i class="fas fa-plus-circle me-2"></i>Ajouter une question</h5>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-2">
+        <select class="form-select rounded-4" name="module" required>
+          <option value="">Choisir un module...</option>
+          {% for mod in modules %}<option value="{{ mod }}">{{ mod }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="mb-2"><input type="text" class="form-control rounded-4" name="question" placeholder="Question" required></div>
+      <div class="row g-2 mb-2">
+        <div class="col-md-6"><input type="text" class="form-control rounded-4" name="opt_a" placeholder="Option A" required></div>
+        <div class="col-md-6"><input type="text" class="form-control rounded-4" name="opt_b" placeholder="Option B" required></div>
+        <div class="col-md-6"><input type="text" class="form-control rounded-4" name="opt_c" placeholder="Option C" required></div>
+        <div class="col-md-6"><input type="text" class="form-control rounded-4" name="opt_d" placeholder="Option D" required></div>
+      </div>
+      <div class="row g-2 mb-2">
+        <div class="col-md-4">
+          <select class="form-select rounded-4" name="correct" required>
+            <option value="1">A</option><option value="2">B</option><option value="3">C</option><option value="4">D</option>
+          </select>
+        </div>
+        <div class="col-md-8"><input type="text" class="form-control rounded-4" name="explanation" placeholder="Explication"></div>
+      </div>
+      <button type="submit" class="btn text-white btn-pill" style="background:var(--primary-green)"><i class="fas fa-plus me-2"></i>Ajouter</button>
+    </form>
+  </div>
+  {% for mod in modules %}
+  <div class="card shadow-sm p-4 mb-3">
+    <h5 class="fw-bold text-dark-primary">{{ mod }} ({{ questions[mod]|length }} questions)</h5>
+    {% for q in questions[mod] %}
+    <div class="border-bottom pb-2 mb-2">
+      <div class="fw-semibold small">{{ loop.index }}. {{ q.question }}</div>
+      <div class="small text-muted">
+        {% for j in range(4) %}
+        {{ ['A','B','C','D'][j] }}. {{ q.options[j] }}{% if not loop.last %} | {% endif %}
+        {% endfor %}
+      </div>
+      <div class="small fw-bold" style="color:var(--primary-green)"><i class="fas fa-check me-1"></i>Bonne réponse : {{ ['A','B','C','D'][q.correct-1] }}</div>
+      <form method="post" action="/teacher/question/delete/{{ mod }}/{{ loop.index0 }}" class="mt-1" onsubmit="return confirm('Supprimer cette question ?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-sm text-white btn-pill" style="background:var(--primary-red);font-size:.75rem;padding:4px 12px"><i class="fas fa-trash me-1"></i>Supprimer</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

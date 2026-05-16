@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Détail — Carte conceptuelle — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-blue text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/concept_map/{{ module_name }}" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1 text-truncate">{{ data.emoji }} {{ data.title }}</span>
+</nav>
+<div class="container py-3" style="max-width:700px">
+  <h5 class="fw-bold text-dark-primary mb-3"><i class="fas fa-map me-2"></i>Carte conceptuelle — {{ data.title }}</h5>
+  {% for node in data.nodes %}
+  <div class="card shadow-sm mb-3 p-3">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <div style="width:8px;height:32px;border-radius:4px;background:{{ node.color }}"></div>
+      <h5 class="fw-bold mb-0" style="color:{{ node.color }}">{{ node.icon }} {{ node.label }}</h5>
+    </div>
+    <p class="small lh-lg">{{ node.details or 'Aucun détail fourni.' }}</p>
+    {% if node.items %}
+    <div class="rounded-3 p-3" style="background:#ede9fe">
+      <h6 class="fw-bold mb-2" style="color:var(--primary-purple)"><i class="fas fa-thumbtack me-1"></i>Points clés</h6>
+      <ul class="small ps-3 mb-0">
+        {% for item in node.items %}
+        <li class="mb-1">{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <div class="text-center py-3">
+    <a href="/concept_map/{{ module_name }}" class="btn text-white btn-pill px-4 py-2" style="background:var(--primary-dark)"><i class="fas fa-arrow-left me-2"></i>Retour à la carte</a>
+  </div>
+</div>
+{% endblock %}

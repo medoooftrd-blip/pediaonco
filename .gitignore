@@ -1,0 +1,7 @@
+__pycache__/
+.flask_sessions/
+.pytest_cache/
+data/
+reports/
+*.pyc
+.DS_Store

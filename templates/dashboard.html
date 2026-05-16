@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Accueil — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-blue text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Accueil</a>
+  <span class="fw-bold flex-grow-1"><i class="fas fa-hospital me-2"></i>PédiaOnco</span>
+  <a href="/logout" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-sign-out-alt me-1"></i>Déconnexion</a>
+</nav>
+<div class="container py-3" style="max-width:700px">
+  <div class="card shadow-sm p-3 mb-3">
+    <h5 class="fw-bold text-dark-primary mb-0"><i class="fas fa-hand-wave me-2"></i>Bon retour, {{ student_name }} !</h5>
+    <small class="text-muted">{{ sessions[0].completed_at[:16] if sessions else '' }}</small>
+  </div>
+
+  <h6 class="fw-bold text-dark-primary mt-3 mb-2"><i class="fas fa-chart-bar me-2"></i>Progression</h6>
+  {% for p in progress %}
+  {% set score = p.last_score or 0 %}
+  {% set color = "#059669" if score >= 75 else "#d97706" if score >= 50 else "#dc2626" %}
+  <div class="card shadow-sm p-3 mb-2">
+    <div class="d-flex align-items-center justify-content-between">
+      <span class="fw-semibold small">{{ emoji.get(p.module_name, '📖') }} {{ p.module_name }}</span>
+      <span class="small fw-bold" style="color:{{ color }}">{{ p.questions_correct }}/{{ p.questions_answered }} | {{ score }}%</span>
+    </div>
+    <div class="progress progress-thin mt-2">
+      <div class="progress-bar" role="progressbar" style="width:{{ score }}%;background:{{ color }}" aria-valuenow="{{ score }}" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <h6 class="fw-bold text-dark-primary mt-3 mb-2"><i class="fas fa-book me-2"></i>Modules</h6>
+  <div class="row g-2">
+    {% for mod in modules %}
+    {% set colors = {"Chimiothérapie":"var(--primary-blue)","CVC":"var(--primary-green)","CCI":"var(--primary-amber)","Transfusion, Diabète, SNG":"var(--primary-purple)"} %}
+    {% set descs = {"Chimiothérapie":"Médicaments cytotoxiques, voies, effets","CVC":"Définition, soins, complications","CCI":"Anatomie, pose, entretien","Transfusion, Diabète, SNG":"Transfusion, diabète, sonde"} %}
+    <div class="col-6">
+      <a href="/module/{{ mod }}" class="text-decoration-none">
+        <div class="card shadow-sm h-100 card-hover">
+          <div class="accent-stripe" style="background:{{ colors.get(mod, 'var(--primary-blue)') }}"></div>
+          <div class="card-body text-center py-3">
+            <div class="fs-2">{{ emoji.get(mod, '📖') }}</div>
+            <div class="fw-bold small text-dark-primary">{{ mod }}</div>
+            <small class="text-muted">{{ descs.get(mod, '') }}</small>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="row g-2 mt-2 mb-3">
+    <div class="col-6"><a href="/quiz/Examen final" class="btn text-white w-100 py-2 btn-pill" style="background:var(--primary-purple)"><i class="fas fa-bullseye me-2"></i>Examen final</a></div>
+    <div class="col-6"><a href="/courses" class="btn text-white w-100 py-2 btn-pill" style="background:var(--primary-teal)"><i class="fas fa-file-pdf me-2"></i>Cours PDF</a></div>
+  </div>
+
+  <h6 class="fw-bold text-dark-primary mt-2 mb-2"><i class="fas fa-gamepad me-2"></i>Jeux éducatifs</h6>
+  <div class="row g-2">
+    <div class="col-4">
+      <a href="/vf/Tous" class="text-decoration-none">
+        <div class="card shadow-sm card-hover">
+          <div class="accent-stripe" style="background:var(--primary-blue)"></div>
+          <div class="card-body text-center py-3">
+            <div class="fs-2 mb-1">🎯</div>
+            <div class="fw-bold small text-dark-primary">Vrai / Faux</div>
+            <small class="text-muted">Répondez Vrai ou Faux</small>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-4">
+      <a href="/flashcards/Tous" class="text-decoration-none">
+        <div class="card shadow-sm card-hover">
+          <div class="accent-stripe" style="background:var(--primary-teal)"></div>
+          <div class="card-body text-center py-3">
+            <div class="fs-2 mb-1">🃏</div>
+            <div class="fw-bold small text-dark-primary">Cartes éclair</div>
+            <small class="text-muted">Apprenez les notions</small>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-4">
+      <a href="/matching/Tous" class="text-decoration-none">
+        <div class="card shadow-sm card-hover">
+          <div class="accent-stripe" style="background:var(--primary-purple)"></div>
+          <div class="card-body text-center py-3">
+            <div class="fs-2 mb-1">🧩</div>
+            <div class="fw-bold small text-dark-primary">Association</div>
+            <small class="text-muted">Classez les éléments</small>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  {% if sessions %}
+  <h6 class="fw-bold text-dark-primary mt-3 mb-2"><i class="fas fa-clock me-2"></i>Dernière session</h6>
+  <div class="card shadow-sm p-3">
+    <small class="text-muted">{{ sessions[0].module_name }}</small>
+    <div class="small">Score : {{ sessions[0].score }}/{{ sessions[0].total }} ({{ sessions[0].completed_at[:16] if sessions[0].completed_at else '' }})</div>
+  </div>
+  {% endif %}
+
+  <div class="d-flex gap-2 mt-3 mb-4">
+    <a href="/report" class="btn text-white btn-pill flex-fill" style="background:var(--primary-dark)"><i class="fas fa-file-pdf me-2"></i>Rapport PDF</a>
+    <a href="/logout" class="btn btn-outline-secondary btn-pill flex-fill"><i class="fas fa-sync-alt me-2"></i>Changer d'utilisateur</a>
+  </div>
+</div>
+{% endblock %}

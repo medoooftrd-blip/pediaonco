@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Cartes conceptuelles — Enseignant — PédiaOnco{% endblock %}
+{% block content %}
+<nav class="gradient-blue text-white px-3 py-3 d-flex align-items-center gap-2">
+  <a href="/teacher/panel" class="btn btn-outline-light btn-sm btn-pill"><i class="fas fa-arrow-left me-1"></i>Retour</a>
+  <span class="fw-bold flex-grow-1"><i class="fas fa-map me-2"></i>Cartes conceptuelles</span>
+  <a href="/teacher/logout" class="btn btn-outline-light btn-sm btn-pill">Quitter</a>
+</nav>
+<div class="container py-3" style="max-width:800px">
+  <div class="card shadow-sm p-4 mb-3">
+    <h5 class="fw-bold text-dark-primary"><i class="fas fa-plus-circle me-2"></i>Ajouter une carte conceptuelle</h5>
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="row g-2 mb-2">
+        <div class="col-md-6">
+          <label class="form-label small fw-bold text-muted">Nom du module</label>
+          <input class="form-control rounded-4" name="module_name" required placeholder="ex: Mon nouveau module">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small fw-bold text-muted">Titre</label>
+          <input class="form-control rounded-4" name="title" placeholder="ex: Mon module (laissez vide = nom du module)">
+        </div>
+      </div>
+      <div class="row g-2 mb-3">
+        <div class="col-4">
+          <label class="form-label small fw-bold text-muted">Emoji</label>
+          <input class="form-control rounded-4" name="emoji" value="📚">
+        </div>
+        <div class="col-8">
+          <label class="form-label small fw-bold text-muted">Couleur</label>
+          <input class="form-control rounded-4" name="color" value="#2563EB">
+        </div>
+      </div>
+      <label class="form-label small fw-bold text-muted">Nœuds (JSON)</label>
+      <textarea name="nodes_data" rows="6" class="form-control rounded-4 font-monospace mb-3" style="font-size:.85rem">[
+  {"label": "Concept 1", "color": "#3B82F6", "icon": "📌", "items": ["Point clé 1", "Point clé 2"], "details": "Description..."},
+  {"label": "Concept 2", "color": "#059669", "icon": "💡", "items": ["Point clé 1", "Point clé 2"], "details": "Description..."}
+]</textarea>
+      <button class="btn text-white btn-pill" style="background:var(--primary-green)"><i class="fas fa-save me-2"></i>Enregistrer</button>
+    </form>
+  </div>
+
+  <div class="card shadow-sm p-4">
+    <h5 class="fw-bold text-dark-primary"><i class="fas fa-list me-2"></i>Cartes existantes</h5>
+    {% if maps %}
+    {% for m in maps %}
+    <div class="d-flex align-items-center py-2 border-bottom gap-2">
+      <div class="flex-grow-1">
+        <h6 class="fw-bold mb-0 small">{{ m.emoji or "📚" }} {{ m.title }}</h6>
+        <small class="text-muted">Module: {{ m.module_name }} · {{ m.nodes_data|length }} nœuds</small>
+      </div>
+      <form method="POST" action="/teacher/concept_maps/delete/{{ m.id }}" onsubmit="return confirm('Supprimer cette carte ?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-sm text-white" style="background:var(--primary-red);padding:6px 14px;font-size:.8rem;border-radius:14px"><i class="fas fa-trash"></i></button>
+      </form>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="text-muted text-center py-3">Aucune carte conceptuelle créée pour le moment.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
